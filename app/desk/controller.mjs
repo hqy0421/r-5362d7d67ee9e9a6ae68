@@ -5,7 +5,7 @@ import { rowInLayout } from '../plan/layout.mjs';
 import { ProfileBridge } from './request-bridge.mjs';
 import { handoffPanel } from '../handoff/view.mjs';
 import { compileDelivery } from '../handoff/model.mjs';
-import { saveHandoff } from '../handoff/export.mjs';
+import { saveHandoff, saveReceipt } from '../handoff/export.mjs';
 import { SampleLedger } from '../metrics/ledger.mjs';
 import { metricsPanel } from '../metrics/view.mjs';
 import { timelinePanel } from '../metrics/timeline.mjs';
@@ -23,7 +23,8 @@ export class DeskController {
   #register;
   #ledger;
   #bridge;
-  #receipt;
+  #receipts = [];
+  #reopenedId = null;
   #updateScheduled = false;
 
   constructor() {
@@ -61,7 +62,8 @@ export class DeskController {
   #board(id) {
     this.#pool.clear();
     this.#desk = changeBoard(this.#desk, id);
-    this.#receipt = null;
+    this.#receipts = [];
+    this.#reopenedId = null;
     this.#bridge.reset();
     this.#stage.reset(this.#desk.layout, null);
     this.#refreshSetup();
@@ -241,12 +243,34 @@ export class DeskController {
       replacePreservingFocus(document.getElementById('samples'), timeline ? [...child, timeline] : child);
     } else if (view === 'handoff') {
       const model = compileDelivery(this.#desk, this.#pool, this.#ledger, notes, location.origin);
-      replacePreservingFocus(document.getElementById('handoff'), handoffPanel(model, this.#receipt, {
+      replacePreservingFocus(document.getElementById('handoff'), handoffPanel(model, {
+        receipts: this.#receipts,
+        reopenedId: this.#reopenedId
+      }, {
         tell: message => this.#tell(message),
-        confirm: receipt => {
-          this.#receipt = receipt;
+        confirmText: receipt => {
+          this.#receipts.push(receipt);
+          this.#reopenedId = receipt.id;
           this.#refreshCurrent();
-          this.#tell('本轮校样已入册');
+          this.#tell('文字交付凭据已留存，可随时重开或另存');
+        },
+        confirmComplete: receipt => {
+          this.#receipts.push(receipt);
+          this.#reopenedId = receipt.id;
+          this.#refreshCurrent();
+          this.#tell('同页同版图版已到齐，完整入册凭据已生成');
+        },
+        reopen: id => {
+          this.#reopenedId = id;
+          this.#refreshCurrent();
+          this.#tell('已重开凭据，只显示当时交出的内容');
+        },
+        saveReceipt: id => {
+          const receipt = this.#receipts.find(item => item.id === id);
+          if (receipt) {
+            saveReceipt(receipt);
+            this.#tell('文字交付凭据已另存为 HTML');
+          }
         },
         export: choice => saveHandoff(choice)
       }));

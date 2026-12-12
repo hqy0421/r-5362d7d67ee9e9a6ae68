@@ -6,6 +6,7 @@ const names = {
   body: ['正文到达', 'body'],
   painted: ['正文测量', 'paint'],
   plate: ['画材到达', 'art'],
+  'plate-retry': ['重新取图', 'art'],
   'plate-error': ['画材缺件', 'missing'],
   'attachment-open': ['加开附件', 'attachment'],
   'attachment-ready': ['附件到达', 'attachment'],

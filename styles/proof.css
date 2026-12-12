@@ -170,6 +170,58 @@ body[data-format="宽版"] .paper-section:first-child {
   display: block;
 }
 
+.plate-slot:has(.plate-missing) {
+  place-items: stretch;
+  align-content: start;
+  gap: .55rem;
+  padding: .8rem .9rem;
+  overflow: auto;
+}
+
+.plate-missing {
+  display: grid;
+  gap: .45rem;
+  text-align: start;
+}
+
+.plate-state {
+  color: #8a4f36;
+  font-size: .9rem;
+  letter-spacing: .04em;
+}
+
+.plate-facts {
+  display: grid;
+  gap: .32rem;
+  margin: 0;
+  font-size: .82rem;
+}
+
+.plate-facts > div {
+  display: grid;
+  grid-template-columns: 4.2rem minmax(0, 1fr);
+  gap: .5rem;
+}
+
+.plate-facts dt {
+  color: var(--muted);
+}
+
+.plate-facts dd {
+  margin: 0;
+}
+
+.plate-retry {
+  justify-self: start;
+  color: inherit;
+  font: inherit;
+  border: 1px solid #c0c8b9;
+  background: #f7f5ea;
+  border-radius: .24rem;
+  padding: .27rem .6rem;
+  cursor: pointer;
+}
+
 figcaption,
 .attachment-view p {
   color: var(--muted);

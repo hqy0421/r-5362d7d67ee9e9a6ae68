@@ -22,24 +22,71 @@ async function blobFor(kind, proof) {
   return response.blob();
 }
 
-async function preparePlate(proof, store) {
+function missingPlate(proof) {
+  const page = proof.page;
+  return element('div', { classes: 'plate-missing', role: 'status' }, [
+    element('strong', { classes: 'plate-state', text: '图版未到 · 图位保留' }),
+    element('dl', { classes: 'plate-facts' }, [
+      element('div', {}, [
+        element('dt', { text: '图号' }),
+        element('dd', { text: page.plateName })
+      ]),
+      element('div', {}, [
+        element('dt', { text: '版次' }),
+        element('dd', { text: proof.edition.label + ' · ' + proof.edition.stamp })
+      ]),
+      element('div', {}, [
+        element('dt', { text: '图注' }),
+        element('dd', { text: page.legend })
+      ]),
+      element('div', {}, [
+        element('dt', { text: '画面说明' }),
+        element('dd', { text: page.plateAlternative })
+      ])
+    ])
+  ]);
+}
+
+function showMissingPlate(slot, proof, retry) {
+  const retryButton = element('button', {
+    type: 'button',
+    classes: 'plate-retry',
+    text: '重新取图'
+  });
+  retryButton.addEventListener('click', retry);
+  slot.replaceChildren(missingPlate(proof), retryButton);
+  slot.dataset.result = 'missing';
+}
+
+function preparePlate(proof, store) {
   const slot = document.getElementById('plate-slot');
-  try {
-    const src = store.add(await blobFor('plate', proof));
-    const image = element('img', {
-      alt: proof.page.plateAlternative,
-      src,
-      width: 420,
-      height: 246
-    });
-    await image.decode();
-    slot.replaceChildren(image);
-    slot.dataset.result = 'present';
-    signalProof('plate', { width: image.naturalWidth, plate: proof.page.plate });
-  } catch (error) {
-    slot.dataset.result = 'missing';
-    signalProof('plate-error', { plate: proof.page.plate, reason: error.message });
+  let attempt = 0;
+  async function load() {
+    const sequence = ++attempt;
+    if (sequence > 1) {
+      slot.replaceChildren(element('span', { text: '正在重新取图…' }));
+      signalProof('plate-retry', { plate: proof.page.plate, attempt: sequence });
+    }
+    try {
+      const src = store.add(await blobFor('plate', proof));
+      const image = element('img', {
+        alt: proof.page.plateAlternative,
+        src,
+        width: 420,
+        height: 246
+      });
+      await image.decode();
+      if (sequence !== attempt) return;
+      slot.replaceChildren(image);
+      slot.dataset.result = 'present';
+      signalProof('plate', { width: image.naturalWidth, plate: proof.page.plate });
+    } catch (error) {
+      if (sequence !== attempt) return;
+      showMissingPlate(slot, proof, load);
+      signalProof('plate-error', { plate: proof.page.plate, reason: error.message });
+    }
   }
+  load();
 }
 
 function detailContents(proof, src) {

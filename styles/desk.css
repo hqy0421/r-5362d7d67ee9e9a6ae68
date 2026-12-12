@@ -533,6 +533,33 @@
     color: var(--muted);
   }
 
+  .delivery-blockers {
+    margin: .7rem 0 0;
+    padding-inline-start: 1.2rem;
+    display: grid;
+    gap: .3rem;
+    color: var(--warning);
+    font-size: .85rem;
+  }
+
+  .receipt-note {
+    color: var(--warning);
+    font-size: .84rem;
+    margin-bottom: .6rem;
+  }
+
+  .receipt-reopen .definitions {
+    margin-bottom: .8rem;
+  }
+
+  .receipt-reopen-button,
+  .receipt-save-button {
+    font-size: .8rem;
+    padding: .2rem .5rem;
+    min-height: 1.9rem;
+    margin-right: .4rem;
+  }
+
   .timeline-scale {
     color: var(--muted);
     font-size: .8rem;
