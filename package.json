@@ -1,0 +1,13 @@
+{
+  "name": "embedded-preview-load",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node server/start.mjs",
+    "test": "node --test tests/unit.test.mjs",
+    "test:browser": "node tests/browser.test.mjs"
+  }
+}

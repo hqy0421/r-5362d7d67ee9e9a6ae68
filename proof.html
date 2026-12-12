@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校样阅读页</title>
+  <link rel="stylesheet" href="/styles/proof.css">
+</head>
+<body>
+  <header class="proof-title">
+    <span id="folio" class="folio"></span>
+    <div class="title-lines">
+      <h1 id="proof-title">校样阅读页</h1>
+      <p id="edition"></p>
+    </div>
+    <a href="#opening" id="body-jump">跳到正文</a>
+  </header>
+  <nav id="local-index" class="local-index" aria-label="段落"></nav>
+  <main id="paper" class="paper">
+    <section id="paper-body" aria-label="校样正文" aria-busy="true">
+      <div class="paper-wait"><p>正在取回正文</p><div></div><div></div></div>
+    </section>
+    <aside id="artwork" aria-label="校样图版">
+      <figure>
+        <div id="plate-slot" class="plate-slot"><span>画材占位</span></div>
+        <figcaption id="plate-caption"></figcaption>
+      </figure>
+      <div class="proof-tools">
+        <button id="open-detail" type="button" disabled>看原图</button>
+        <button id="open-overlay" type="button">加载校勘附件</button>
+      </div>
+      <section id="detail-view" class="detail-view" hidden></section>
+      <div id="attachment-view" class="attachment-view" hidden></div>
+    </aside>
+  </main>
+  <script type="module" src="/app/reader/start.mjs"></script>
+</body>
+</html>

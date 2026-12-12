@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e6">
+  <title>校样加载工作台 · EmbeddedPreviewLoad</title>
+  <link rel="stylesheet" href="/styles/desk.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">校</span>
+      <div>
+        <h1>校样加载工作台</h1>
+        <p>EmbeddedPreviewLoad</p>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="工作台页面">
+      <button type="button" data-view="deck">排校样</button>
+      <button type="button" data-view="samples">采样记录</button>
+      <button type="button" data-view="handoff">交接台</button>
+    </nav>
+  </header>
+  <main id="app">
+    <section id="run-panel" class="run-panel" aria-label="校样运行计划"></section>
+    <p id="desk-status" class="desk-status" role="status" aria-live="polite"></p>
+    <section id="deck" aria-label="排校样">
+      <nav id="proof-index" class="proof-index" aria-label="正在校阅的页面"></nav>
+      <div id="intake-plan"></div>
+      <div id="proof-stage" class="proof-stage"></div>
+      <div id="notes" class="notes"></div>
+    </section>
+    <section id="samples" hidden aria-label="浏览器采样记录"></section>
+    <section id="handoff" hidden aria-label="工作交接"></section>
+  </main>
+  <template id="proof-card"><article class="proof-card" tabindex="-1"></article></template>
+  <script type="module" src="/app/desk/start.mjs"></script>
+</body>
+</html>
